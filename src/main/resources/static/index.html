@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Проверка HTML на базовые требования SEO и доступности без загрузки страницы из интернета."
+    />
+    <title>PageCheck — проверка HTML</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <div class="brand"><img src="icon.svg" alt="" width="34" height="34" />PageCheck</div>
+        <span class="privacy"><span></span> Локальная проверка</span>
+        <button id="info" class="link">Как это работает</button>
+      </div>
+    </header>
+    <main class="wrap">
+      <h1>Проверка HTML</h1>
+      <p class="lead">Найдите недочёты в SEO, структуре и доступности страницы.</p>
+      <div class="layout">
+        <form class="card" id="editor">
+          <div class="toolbar">
+            <label for="html">Исходный код</label>
+            <div class="examples">
+              <label for="sample" class="sr">Загрузить пример</label>
+              <select id="sample">
+                <option value="" disabled>Мой код</option>
+                <option value="shop">Пример · Магазин</option>
+                <option value="blog">Пример · Блог</option>
+                <option value="empty">Чистый лист</option>
+              </select>
+            </div>
+          </div>
+          <div class="code">
+            <pre id="lines" aria-hidden="true"></pre>
+            <textarea
+              id="html"
+              name="html"
+              wrap="off"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              placeholder="Вставьте HTML-код…"
+              aria-describedby="hint message"
+            ></textarea>
+          </div>
+          <div class="meta"><span id="hint">UTF-8</span><span id="size"></span></div>
+          <div class="actions">
+            <button type="button" class="link" id="clear">Очистить</button>
+            <button type="submit" class="primary" id="submit">
+              Проверить код <span aria-hidden="true">→</span>
+            </button>
+          </div>
+          <p id="message" role="alert" hidden></p>
+        </form>
+        <section id="report" class="card" aria-labelledby="reportTitle">
+          <div class="toolbar">
+            <h2 id="reportTitle">Отчёт</h2>
+            <button id="download" class="link" disabled>
+              <svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                aria-hidden="true"
+              >
+                <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" />
+              </svg>
+              Скачать JSON
+            </button>
+          </div>
+          <div id="placeholder" aria-live="polite">Готовим отчёт…</div>
+          <div id="results" hidden>
+            <div class="summary">
+              <div class="dial" aria-hidden="true"><b id="score"></b></div>
+              <div>
+                <strong id="headline" aria-live="polite"></strong>
+                <p id="note"></p>
+              </div>
+            </div>
+            <div id="filters" aria-label="Фильтр результата" role="group">
+              <button data-filter="all">Все</button>
+              <button data-filter="fail">Замечания</button>
+              <button data-filter="pass">Пройдено</button>
+            </div>
+            <div id="items"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <dialog id="about" aria-labelledby="aboutTitle">
+      <h2 id="aboutTitle">Как это работает</h2>
+      <p>
+        Вставьте исходный HTML до 128 КиБ или выберите один из примеров. Нажмите «Проверить код» или
+        Ctrl / ⌘ + Enter.
+      </p>
+      <p>
+        Локальный сервер разбирает разметку без исполнения JavaScript и загрузки ресурсов. Исходный
+        текст не сохраняется в базе данных и не попадает в отчёт.
+      </p>
+      <p>
+        Десять правил дают подсказки для ручной проверки. Они не оценивают позиции в поиске,
+        контрастность и поведение сайта при взаимодействии.
+      </p>
+      <form method="dialog"><button class="primary">Понятно</button></form>
+    </dialog>
+  </body>
+</html>
